@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import styles from './Login.module.scss'
 import { Header } from '../../components/Header'
+import { authAPI } from '../../api'
 
 export const Login = () => {
   const navigate = useNavigate()
@@ -9,6 +10,8 @@ export const Login = () => {
     email: '',
     password: ''
   })
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -16,13 +19,29 @@ export const Login = () => {
       ...prev,
       [name]: value
     }))
+    setError('')
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    console.log('Login attempt:', formData)
-    // TODO: API 호출
-    alert('로그인 기능은 API 연동 후 사용 가능합니다')
+    setLoading(true)
+    setError('')
+
+    try {
+      const response = await authAPI.login({
+        email: formData.email,
+        password: formData.password
+      })
+
+      console.log('Login successful:', response)
+      alert('로그인 성공!')
+      navigate('/')
+    } catch (err) {
+      console.error('Login failed:', err)
+      setError(err.message || '로그인에 실패했습니다. 이메일과 비밀번호를 확인해주세요.')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -34,6 +53,12 @@ export const Login = () => {
           <p className={styles.subtitle}>소설넷에 오신 것을 환영합니다!</p>
           
           <form className={styles.form} onSubmit={handleSubmit}>
+            {error && (
+              <div className={styles.errorMessage}>
+                {error}
+              </div>
+            )}
+
             <div className={styles.inputGroup}>
               <label htmlFor="email">이메일</label>
               <input
@@ -44,6 +69,7 @@ export const Login = () => {
                 onChange={handleChange}
                 placeholder="이메일을 입력하세요"
                 required
+                disabled={loading}
               />
             </div>
 
@@ -57,6 +83,7 @@ export const Login = () => {
                 onChange={handleChange}
                 placeholder="비밀번호를 입력하세요"
                 required
+                disabled={loading}
               />
             </div>
 
@@ -70,8 +97,8 @@ export const Login = () => {
               </button>
             </div>
 
-            <button type="submit" className={styles.submitButton}>
-              로그인
+            <button type="submit" className={styles.submitButton} disabled={loading}>
+              {loading ? '로그인 중...' : '로그인'}
             </button>
           </form>
 
