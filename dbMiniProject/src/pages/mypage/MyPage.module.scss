@@ -1,0 +1,341 @@
+@use '../../styles/variables' as *;
+@use '../../styles/function' as *;
+
+.pageContainer {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.contentArea {
+  padding-top: rem(100px);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  padding-bottom: 3rem;
+}
+
+// 프로필 섹션
+.profileSection {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  background-color: #ffffff;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+.profileAvatar {
+  .avatarCircle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: rem(40px);
+    font-weight: $font-weight-bold;
+    color: #ffffff;
+  }
+}
+
+.profileInfo {
+  flex: 1;
+  
+  .username {
+    font-size: rem(28px);
+    font-weight: $font-weight-bold;
+    color: #333;
+    margin: 0 0 0.5rem 0;
+  }
+  
+  .email {
+    font-size: $font-size-body;
+    color: #666;
+    margin: 0 0 0.25rem 0;
+  }
+  
+  .joinDate {
+    font-size: $font-size-subhead;
+    color: #999;
+    margin: 0;
+  }
+}
+
+.profileStats {
+  display: flex;
+  gap: 2rem;
+  
+  .statItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    
+    .statNumber {
+      font-size: rem(28px);
+      font-weight: $font-weight-bold;
+      color: #667eea;
+    }
+    
+    .statLabel {
+      font-size: $font-size-subhead;
+      color: #666;
+      margin-top: 0.25rem;
+    }
+  }
+}
+
+// 탭 네비게이션
+.tabNav {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid #e0e0e0;
+  background-color: #ffffff;
+  border-radius: 12px 12px 0 0;
+  padding: 0 1rem;
+  
+  .tabButton {
+    padding: 1rem 2rem;
+    background: none;
+    border: none;
+    font-size: $font-size-body;
+    font-weight: $font-weight-medium;
+    color: #666;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      color: #333;
+    }
+    
+    &.active {
+      color: #667eea;
+      font-weight: $font-weight-bold;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background-color: #667eea;
+      }
+    }
+  }
+}
+
+// 컨텐츠 섹션
+.contentSection {
+  background-color: #ffffff;
+  border-radius: 0 0 12px 12px;
+  padding: 2rem;
+  min-height: 400px;
+}
+
+// 리뷰 리스트
+.reviewList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.reviewCard {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  .bookCover {
+    width: 120px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .reviewContent {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    
+    .bookTitle {
+      font-size: $font-size-title2;
+      font-weight: $font-weight-bold;
+      color: #333;
+      margin: 0 0 0.5rem 0;
+    }
+    
+    .reviewRating {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      
+      .ratingValue {
+        font-size: $font-size-body;
+        font-weight: $font-weight-bold;
+        color: #666;
+      }
+    }
+    
+    .reviewText {
+      font-size: $font-size-body;
+      color: #666;
+      line-height: 1.6;
+      margin: 0 0 1rem 0;
+      flex: 1;
+    }
+    
+    .reviewFooter {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      
+      .reviewDate {
+        font-size: $font-size-caption;
+        color: #999;
+      }
+      
+      .reviewLikes {
+        font-size: $font-size-subhead;
+        color: #667eea;
+        font-weight: $font-weight-medium;
+      }
+    }
+  }
+}
+
+// 별점 리스트
+.ratingList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.ratingCard {
+  display: flex;
+  flex-direction: column;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  }
+  
+  .bookCover {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+  }
+  
+  .ratingContent {
+    padding: 1rem;
+    
+    .bookTitle {
+      font-size: $font-size-body;
+      font-weight: $font-weight-bold;
+      color: #333;
+      margin: 0 0 0.5rem 0;
+    }
+    
+    .ratingStars {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      
+      .ratingValue {
+        font-size: $font-size-subhead;
+        font-weight: $font-weight-bold;
+        color: #666;
+      }
+    }
+    
+    .ratingDate {
+      font-size: $font-size-caption;
+      color: #999;
+    }
+  }
+}
+
+// 컬렉션 리스트
+.collectionList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.collectionCard {
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  
+  &:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    transform: translateY(-5px);
+  }
+  
+  .collectionCovers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+    gap: 0.5rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    
+    .coverImg {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+  }
+  
+  .collectionInfo {
+    padding: 1.5rem;
+    
+    .collectionName {
+      font-size: $font-size-title2;
+      font-weight: $font-weight-bold;
+      color: #333;
+      margin: 0 0 0.5rem 0;
+    }
+    
+    .collectionDescription {
+      font-size: $font-size-subhead;
+      color: #666;
+      margin: 0 0 1rem 0;
+      line-height: 1.5;
+    }
+    
+    .collectionCount {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      background-color: #667eea;
+      color: #ffffff;
+      font-size: $font-size-caption;
+      font-weight: $font-weight-bold;
+      border-radius: 20px;
+    }
+  }
+}
+

@@ -1,0 +1,22 @@
+@use '../../styles/variables' as *;
+@use '../../styles/function' as *;
+
+.pageContainer {
+  min-height: 100vh;
+  background-color: #f0f0f0;
+}
+
+.contentArea {
+  padding-top: rem(80px);
+}
+
+.cardArea {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+  margin-top: 2rem;
+  min-height: 500px;
+  z-index: 1;
+}
+
