@@ -1,15 +1,19 @@
-import React, { useState } from 'react'
-import { useParams } from 'react-router-dom'
+import React, { useState, useEffect } from 'react'
+import { useParams, useNavigate } from 'react-router-dom'
 import styles from './DetailNovel.module.scss'
 import { Header } from '../../components/Header'
 import { Bird } from '../../assets'
+import { novelsAPI, reviewsAPI } from '../../api'
 
 export const DetailNovel = () => {
   const { id } = useParams()
+  const navigate = useNavigate()
   const [selectedTab, setSelectedTab] = useState(0)
-  
-  // 임시 데이터 (실제로는 API로 받아올 데이터)
-  const novelData = {
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  // 임시 데이터 (백업용)
+  const initialNovelData = {
     id: 1,
     img: Bird,
     genre: "판타지",
@@ -19,16 +23,16 @@ export const DetailNovel = () => {
     totalReviews: 1369,
     status: "완결작",
   }
-  
-  const starDistribution = [
+
+  const initialStarDistribution = [
     { star: 5, count: 800 },
     { star: 4, count: 350 },
     { star: 3, count: 150 },
     { star: 2, count: 50 },
     { star: 1, count: 19 },
   ]
-  
-  const reviews = [
+
+  const initialReviews = [
     {
       id: 1,
       user: "누르렁",
@@ -40,13 +44,63 @@ export const DetailNovel = () => {
       dislikes: 4
     }
   ]
-  
+
+  const [novelData, setNovelData] = useState(initialNovelData)
+  const [starDistribution, setStarDistribution] = useState(initialStarDistribution)
+  const [reviews, setReviews] = useState(initialReviews)
+
   const tabs = ["리뷰", "평점", "공감순", "높은평점순", "최신순"]
+
+  useEffect(() => {
+    const fetchNovelData = async () => {
+      try {
+        setLoading(true)
+        setError('')
+
+        // 소설 상세 정보 가져오기
+        const novelResponse = await novelsAPI.getDetail(id)
+        if (novelResponse && novelResponse.data) {
+          setNovelData({
+            ...novelResponse.data,
+            img: novelResponse.data.img || Bird
+          })
+        }
+
+        // 리뷰 목록 가져오기
+        const reviewResponse = await reviewsAPI.getByNovel(id)
+        if (reviewResponse && reviewResponse.data) {
+          setReviews(reviewResponse.data)
+        }
+      } catch (err) {
+        console.error('Failed to fetch novel data:', err)
+        setError('소설 정보를 불러오는데 실패했습니다.')
+        // 에러 발생 시 초기 데이터 사용
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    if (id) {
+      fetchNovelData()
+    }
+  }, [id])
+
+  if (loading) {
+    return (
+      <div className={styles.pageContainer}>
+        <Header/>
+        <div className={styles.contentArea}>
+          <div>로딩 중...</div>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className={styles.pageContainer}>
       <Header/>
       <div className={styles.contentArea}>
+        {error && <div className={styles.errorMessage}>{error}</div>}
         <div className={styles.mainLayout}>
           {/* 왼쪽: 책 이미지 */}
           <div className={styles.bookSection}>
@@ -90,7 +144,9 @@ export const DetailNovel = () => {
                 <p className={styles.loginTitle}>로그인 하시면</p>
                 <p className={styles.loginSubtitle}>리뷰를 작성할 수 있어요!</p>
               </div>
-              <button className={styles.loginButton}>로그인하기</button>
+              <button className={styles.loginButton} onClick={() => navigate('/login')}>
+                로그인하기
+              </button>
             </div>
             
             {/* 탭 네비게이션 */}

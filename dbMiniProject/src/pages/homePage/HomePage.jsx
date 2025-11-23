@@ -6,6 +6,7 @@ import { Header } from '../../components/Header'
 import { Title } from './components/Title'
 import { GenreList } from './components/GenreList'
 import { Card } from './components/Card'
+import { novelsAPI } from '../../api'
 export const titleList = [
   {
     navTitle:"TOP 30",
@@ -64,18 +65,40 @@ export const initialCardData = [
 export const HomePage = () => {
   const navigate = useNavigate()
   const [cardList, setCardList] = useState(initialCardData);
-  
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
   const handleCardClick = (id) => {
     console.log('handleCardClick called with id:', id)
-    alert('Navigating to: /detail/' + id)
     navigate(`/detail/${id}`)
   }
-  
+
   console.log('HomePage rendered, cardList:', cardList)
-  
-  //실제로는 api 호출을 통해 리스트를 부여받음
+
+  // API 호출을 통해 소설 리스트 가져오기
   useEffect(() => {
-    // API 호출 시 여기에서 setCardList(data) 사용
+    const fetchNovels = async () => {
+      try {
+        setLoading(true);
+        setError('');
+
+        // TOP 30 소설 목록 가져오기
+        const response = await novelsAPI.getTop30();
+
+        if (response && response.data) {
+          setCardList(response.data);
+        }
+      } catch (err) {
+        console.error('Failed to fetch novels:', err);
+        setError('소설 목록을 불러오는데 실패했습니다.');
+        // 에러 발생 시 초기 데이터 사용
+        setCardList(initialCardData);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchNovels();
   }, []);
   return (
     <div className={styles.pageContainer}>
@@ -83,13 +106,19 @@ export const HomePage = () => {
       <div className={styles.contentArea}>
         <Title titleList={titleList} />
         <GenreList genreList={genreList} />
-      </div>  
+      </div>
       <div className={styles.cardArea}>
-        {cardList.map((card, index) => (
-          <Card key={index} card={card} 
-          onClick={() => handleCardClick(card.id)}
-          />
-        ))}
+        {loading ? (
+          <div>로딩 중...</div>
+        ) : error ? (
+          <div>{error}</div>
+        ) : (
+          cardList.map((card, index) => (
+            <Card key={card.id || index} card={card}
+            onClick={() => handleCardClick(card.id)}
+            />
+          ))
+        )}
       </div>
     </div>
   )
